@@ -126,17 +126,24 @@ import {ScrollTrigger} from "gsap/ScrollTrigger";
             });
         });
 
-        const contactForm = document.querySelector("#contactForm");
-        const formMessage = document.querySelector("#formMessage");
+        const contactResultDialog = document.querySelector("#contactResult");
+        const contactResult = new URLSearchParams(window.location.search).get("contact");
 
-        contactForm.addEventListener("submit", function (e) {
-            e.preventDefault();
-
-            formMessage.textContent =
-                "Thank you! Your message has been entered successfully. Connect a backend to send it.";
-
-            contactForm.reset();
-        });
+        if (contactResultDialog && (contactResult === "sent" || contactResult === "error")) {
+            const isError = contactResult === "error";
+            contactResultDialog.dataset.status = contactResult;
+            contactResultDialog.querySelector("#contactResultIcon").textContent = isError ? "!" : "✓";
+            contactResultDialog.querySelector("#contactResultLabel").textContent =
+                isError ? "Message not sent" : "Message sent";
+            contactResultDialog.querySelector("#contactResultTitle").textContent =
+                isError ? "Please try again" : "Thanks for reaching out!";
+            contactResultDialog.querySelector("#contactResultDescription").textContent =
+                isError
+                    ? "Something went wrong while sending your message. Please try again later."
+                    : "Your message was sent successfully. I’ll get back to you soon.";
+            contactResultDialog.showModal();
+            window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+        }
 
         // Refresh ScrollTrigger after the page loads.
         window.addEventListener("load", function () {

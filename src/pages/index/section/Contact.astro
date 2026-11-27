@@ -8,7 +8,7 @@
                 Contact Me_
             </h2>
 
-            <form id="contactForm" class="flex flex-col gap-6">
+            <form  id="contactForm" class="flex flex-col gap-6" action="/api/contact" method="POST">
 
                 <div>
                     <label for="name" class="mb-2 block font-black uppercase">
@@ -48,15 +48,135 @@
                         required
                         class="w-full resize-none border-4 border-blue-800 bg-sky-50 px-4 py-3 font-bold text-blue-950 outline-none focus:bg-sky-200 dark:border-sky-300 dark:bg-blue-950 dark:text-white dark:focus:bg-blue-800"></textarea>
                 </div>
-
+<div class="honeypot" aria-hidden="true">
+        <label for="website">Leave this field empty</label>
+        <input
+            id="website"
+            name="website"
+            type="text"
+            tabindex="-1"
+            autocomplete="off"
+        />
+    </div>
                 <button type="submit" class="btn-primary w-full">
                     Send Message →
                 </button>
 
             </form>
 
-            <p id="formMessage" class="mt-4 font-bold" aria-live="polite"></p>
-
         </section>
 
-    </main>
+        <dialog
+            id="contactResult"
+            class="contact-result"
+            aria-labelledby="contactResultTitle"
+            aria-describedby="contactResultDescription"
+        >
+            <div id="contactResultIcon" class="contact-result__icon" aria-hidden="true">✓</div>
+            <p id="contactResultLabel" class="mb-3 text-sm font-black uppercase tracking-widest text-sky-700 dark:text-sky-300">
+                Message sent
+            </p>
+            <h2 id="contactResultTitle" class="text-3xl font-black uppercase tracking-tight">
+                Thanks for reaching out!
+            </h2>
+            <p id="contactResultDescription" class="mt-4 leading-relaxed">
+                Your message was sent successfully. I’ll get back to you soon.
+            </p>
+            <form method="dialog" class="mt-8">
+                <button type="submit" class="btn-primary">Got it</button>
+            </form>
+        </dialog>
+
+   <style>
+    .honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+    .contact-result {
+        width: min(calc(100% - 2rem), 34rem);
+        max-width: 34rem;
+        margin: auto;
+        max-height: calc(100dvh - 2rem);
+        overflow-y: auto;
+        padding: 1rem 1.25rem;
+        border: 4px solid #1e40af;
+        background: #fff;
+        color: #172554;
+        text-align: center;
+        box-shadow: 10px 10px 0 #1e40af;
+    }
+
+    .contact-result[open] {
+        animation: contact-result-pop 220ms ease-out both;
+    }
+
+    .contact-result::backdrop {
+        background: rgb(7 31 64 / 72%);
+        backdrop-filter: blur(4px);
+    }
+
+    .contact-result__icon {
+        display: grid;
+        width: 3rem;
+        height: 3rem;
+        margin: 0 auto 0.75rem;
+        place-items: center;
+        border: 4px solid #1e40af;
+        border-radius: 9999px;
+        background: #bae6fd;
+        color: #172554;
+        font-size: 2rem;
+        font-weight: 900;
+    }
+
+    .contact-result[data-status="error"] {
+        border-color: #b91c1c;
+        box-shadow: 10px 10px 0 #b91c1c;
+    }
+
+    .contact-result[data-status="error"] .contact-result__icon {
+        border-color: #b91c1c;
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    :global(.dark) .contact-result {
+        border-color: #7dd3fc;
+        background: #1e3a8a;
+        color: #fff;
+        box-shadow: 10px 10px 0 #7dd3fc;
+    }
+
+    :global(.dark) .contact-result[data-status="error"] {
+        border-color: #fca5a5;
+        box-shadow: 10px 10px 0 #fca5a5;
+    }
+
+    :global(.dark) .contact-result[data-status="error"] .contact-result__icon {
+        border-color: #fca5a5;
+        background: #7f1d1d;
+        color: #fff;
+    }
+
+    @keyframes contact-result-pop {
+        from {
+            opacity: 0;
+            transform: translateY(12px) scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .contact-result[open] {
+            animation: none;
+        }
+    }
+   </style>
