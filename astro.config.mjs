@@ -2,7 +2,7 @@
 import { defineConfig, envField } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
-import vercel from '@astrojs/vercel';
+import node from '@astrojs/node';
 
 // https://astro.build/config
 export default defineConfig({
@@ -10,7 +10,7 @@ export default defineConfig({
       plugins: [tailwindcss()],
 	},
 
-  adapter: vercel(),
+  adapter: node({ mode: 'standalone' }),
   env: {
         schema: {
             RESEND_API_KEY: envField.string({

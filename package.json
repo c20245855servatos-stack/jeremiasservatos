@@ -9,10 +9,11 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "start": "node ./dist/server/entry.mjs",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/vercel": "^11.0.22",
+    "@astrojs/node": "^11.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.10",
     "falling-leaves": "^0.1.0",
